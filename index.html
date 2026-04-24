@@ -1,0 +1,106 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FKC Task 2</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Links -->
+     <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <h1>SQL FOREIGN KEY CONSTRAINTS</h1>
+    <h6>MALBINO - BSIT 2C</h6>
+
+    <section>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Video Demonstration</h2>
+        </div>
+        <div class="card-body">
+            <div class="iframe-container">
+            <!-- Spinner -->
+            <div id="loadingSpinner" class="spinner-border text-light" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+
+            <!-- Iframe -->
+            <iframe id="videoFrame"  
+                src="https://www.youtube.com/embed/w-Vo2uQslnE" 
+                frameborder="0"
+                allowfullscreen>
+            </iframe>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Task</h2>
+        </div>
+        <div class="card-body">
+            <h5>2. Can you insert record (S3,Jean,300) into STAFF relation?</h5>
+            <p>Yes, 1 row inserted. Inserted row id: 3.</p>
+            <br>
+
+            <h5>3. Delete staff S3. Is it successful? Yes/No</h5>
+            <p>Yes</p>
+            <br>
+
+            <h5>5. Can you insert record (S3,Jean,300) into STAFF relation?</h5>
+            <p>No, we can't insert new staff with the bno or branch number of 300, since there is no branch number of 300 in branch table.</p>
+            <br>
+
+            <h5>6. Can you update the Branch # of John to 300.</h5>
+            <p>#1452 - Cannot add or update a child row: a foreign key constraint fails (`hr`.`staff`, CONSTRAINT `staff_branch` FOREIGN KEY (`bno`) REFERENCES `branch` (`bno`) ON DELETE CASCADE ON UPDATE NO ACTION)</p>
+            <br>
+
+            <h5>7. Insert record (300,Tagum) into BRANCH relation. Is it successful? Yes/No</h5>
+            <p>Yes</p>
+            <br>
+
+            <h5>8. Can you insert record (S3,Jean,300) into STAFF relation?</h5>
+            <p>Yes, 1 row inserted. Inserted row id: 4</p>
+            <br>
+
+            <h5>9. Delete Branch 100 in the BRANCH relation Is it successful? Yes/No</h5>
+            <p>Yes</p>
+            <br>
+
+            <h5>10. What happen to the records under STAFF relation?</h5>
+            <p>The staff who has bno of 100 was deleted too.</p>
+            <br>
+
+            <h5>13. Can you delete Panabo branch?</h5>
+            <p>Yes, if there is no staff under the Panabo branch. (1 row deleted.) No, if there are staff under the Panabo branch. (Cannot delete or update a parent row).</p>
+            <br>
+
+            <h5>14. Can you update Panabo branch number from 100 into 500?</h5>
+            <p>Yes, we can update the branch number either there is staff under the branch or no. (1 row affected.)</p>
+            <br>
+
+            <h5>15. Examine the STAFF and BRANCH relations what have you observed?</h5>
+            <p>I observed that the staff and branch tables are connected through a foreign key. Staff can't be assigned to a branch if that branch does not exist in the branch table. For example, if the branch has branch numbers of 100 and 200, and we want to insert new staff that has a 300 branch number, we can't insert it because branch number 300 does not exist in the branch table. Deleting branch number 100 automatically deletes staff with branch number 100 when ON DELETE CASCADE is applied. When we update the branch number, it automatically updates the staff with that branch number.</p>
+        </div>
+    </div>
+
+</section>
+</body>
+<script>
+    const iframe = document.getElementById("videoFrame");
+    const spinner = document.getElementById("loadingSpinner");
+
+    iframe.onload = () => spinner.style.display = "none";
+</script>
+</html>
